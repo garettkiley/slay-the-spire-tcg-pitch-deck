@@ -43,23 +43,9 @@ window.STS_DATA = {
       "lore": "The crimson soldier anchors Strength scaling and Barricade Block decks."
     },
     {
-      "slug": "bronze-automaton",
-      "name": "Bronze Automaton+",
-      "tier": "Tier 04 · Upgraded+ Emerald Chase",
-      "group": "Chase",
-      "rarity": "Upgraded+ Chase · NAW 095/120",
-      "role": "Act II Boss · Spire Boss · Upgraded+",
-      "cost": "5 Energy",
-      "left": "6 ATK",
-      "right": "12 HP",
-      "trigTitle": "Spawn Orbs & Hyper Beam",
-      "text": "Spawn Orbs: Enters with 2 Bronze Orb tokens. Hyper Beam: Intent: Deal 10 damage to the opposing Climber, then skip 1 turn to recharge.",
-      "lore": "Celebrates the Rest Site Smith with the iconic green upgraded title, emerald foil borders, and an embossed + crest."
-    },
-    {
       "slug": "watcher",
       "name": "The Watcher",
-      "tier": "Tier 05 · Prismatic Relic Etched",
+      "tier": "Tier 04 · Relic Etched Chase",
       "group": "Chase",
       "rarity": "Relic Etched Chase · NAW 004/120",
       "role": "Watcher · Spire Climber · Mythic",
@@ -71,9 +57,23 @@ window.STS_DATA = {
       "lore": "Iridescent etched foil traces official Spire relic silhouettes across a violet obsidian frame."
     },
     {
+      "slug": "bronze-automaton",
+      "name": "Bronze Automaton",
+      "tier": "Tier 05 · Cosmic Ascension Chase",
+      "group": "Chase",
+      "rarity": "Cosmic Ascension Chase · NAW 095/120",
+      "role": "Act II Boss · Spire Boss · Cosmic Ascension",
+      "cost": "5 Energy",
+      "left": "6 ATK",
+      "right": "12 HP",
+      "trigTitle": "Spawn Orbs & Hyper Beam",
+      "text": "Spawn Orbs: Enters with 2 Bronze Orb tokens. Hyper Beam: Intent: Deal 10 damage to the opposing Climber, then skip 1 turn to recharge.",
+      "lore": "A cosmic ascension chase with a deep-space starfield, ultraviolet and gold filigree, and a starry-obsidian rules box."
+    },
+    {
       "slug": "time-eater",
       "name": "Time Eater",
-      "tier": "Tier 06 · Serialized 001/100 24K Gold Full Art",
+      "tier": "Tier 06 · 24K Gold 001/100",
       "group": "Chase",
       "rarity": "Serialized 001/100 · NAW 098/120",
       "role": "Act III Boss · Spire Boss · Serialized",
@@ -83,38 +83,6 @@ window.STS_DATA = {
       "trigTitle": "Time Warp",
       "text": "Time Warp: Your opponent may play at most 4 cards each turn while Time Eater is in play. When they reach 4, Time Eater gains +2 ATK.",
       "lore": "Full-bleed sculpted 24K gold relief with gleaming foil sheen, individually numbered 001/100."
-    }
-  ],
-  "ladder": [
-    {
-      "tier": "Tier 01",
-      "name": "Standard",
-      "note": "Framed base printing on weathered Spire slate with class-colored borders."
-    },
-    {
-      "tier": "Tier 02",
-      "name": "Rainbow Holo Foil",
-      "note": "Full-surface prismatic rainbow foil with holographic striping and sparkle, 1 guaranteed per booster pack."
-    },
-    {
-      "tier": "Tier 03",
-      "name": "Borderless Full Art",
-      "note": "Edge-to-edge official character and boss art with floating Energy, ATK, and HP badges."
-    },
-    {
-      "tier": "Tier 04",
-      "name": "Upgraded+ Emerald Chase",
-      "note": "The iconic green upgraded title with glowing emerald foil borders and an embossed + crest."
-    },
-    {
-      "tier": "Tier 05",
-      "name": "Prismatic Relic Etched",
-      "note": "Iridescent etched foil tracing official Spire relic silhouettes across a violet obsidian frame."
-    },
-    {
-      "tier": "Tier 06",
-      "name": "Serialized 001/100 24K Gold",
-      "note": "Full-bleed sculpted 24K gold relief with gleaming foil sheen, individually numbered 001/100."
     }
   ],
   "phases": [

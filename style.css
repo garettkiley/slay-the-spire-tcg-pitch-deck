@@ -447,3 +447,112 @@ html.coc-locked body>section,html.coc-locked body>footer,html.coc-locked body>he
   .torch-aura,.s .wrap::before,.tcard .sweep::before,.ci-sweep::before,.hero-fan img,.sku img,.voucher-card img,.energy-orb,.energy-orb::before,.energy-orb::after,.sh-intent-icon,.sh-act-track::after,.sh-act.cur i,.sh-char.on::after,.sh-art::after,.sh-relic img,.sh-live i{animation:none!important}
 }
 
+
+
+/* ======================= V3 VISUAL GLOW-UP ======================= */
+:root{--iron:#ff4d2e;--iron2:#ffaa2b;--silent:#1fd66c;--defect:#29d3ff;--watcher:#b56bff;--watcher2:#ffd257}
+body{background:#07040f}
+/* rich official backdrops, no brick grid */
+.s::after{display:none}
+.s::before{opacity:.78;filter:saturate(1.35) contrast(1.12) brightness(1.02)}
+.s-ember{background:linear-gradient(180deg,#0a0512 0%,#3a0d0a 40%,#220a14 75%,#07040f 100%)}
+.s-ember::before{background-image:linear-gradient(180deg,rgba(10,5,18,.55),rgba(40,8,10,.25) 45%,rgba(7,4,15,.75)),url('assets/official/sts-art-ironclad-banner.jpg');background-size:cover;background-position:center;opacity:1}
+.s-jade{background:linear-gradient(180deg,#07040f,#04261a 45%,#031a12 75%,#07040f)}
+.s-jade::before{background-image:linear-gradient(180deg,rgba(7,4,15,.6),rgba(3,30,20,.25) 45%,rgba(7,4,15,.78)),url('assets/official/sts-art-silent-banner.jpg');background-size:cover;background-position:70% center;opacity:1}
+.s-slate{background:linear-gradient(180deg,#07040f,#1a0b2e 45%,#120820 75%,#07040f)}
+.s-slate::before{background-image:linear-gradient(180deg,rgba(7,4,15,.62),rgba(20,8,36,.3) 45%,rgba(7,4,15,.8)),url('assets/official/sts-keyart-cover.jpg');background-size:cover;background-position:center;opacity:1}
+.s-sapphire{background:linear-gradient(180deg,#07040f,#061a3a 45%,#04122a 75%,#07040f)}
+.s-sapphire::before{background-image:linear-gradient(180deg,rgba(7,4,15,.6),rgba(4,18,42,.25) 45%,rgba(7,4,15,.78)),url('assets/official/sts-art-defect-banner.jpg');background-size:cover;background-position:center;opacity:1}
+.s-rest{background:linear-gradient(180deg,#07040f,#2a1208 45%,#1c0c0a 75%,#07040f)}
+.s-rest::before{background-image:linear-gradient(180deg,rgba(7,4,15,.55),rgba(40,16,6,.2) 45%,rgba(7,4,15,.78)),url('assets/official/sts-shot-restsite.jpg');background-size:cover;background-position:center 60%;opacity:1}
+.s-amethyst{background:linear-gradient(180deg,#07040f,#220c44 45%,#160830 75%,#07040f)}
+.s-amethyst::before{background-image:linear-gradient(180deg,rgba(7,4,15,.58),rgba(30,10,60,.22) 45%,rgba(7,4,15,.78)),url('assets/official/sts-art-watcher-banner.jpg');background-size:cover;background-position:center;opacity:1}
+.s-map{background:linear-gradient(180deg,#07040f,#1c0a2a 45%,#0c1430 75%,#07040f)}
+.s-map::before{background-image:linear-gradient(180deg,rgba(7,4,15,.66),rgba(20,10,40,.4) 45%,rgba(7,4,15,.82)),url('assets/official/sts-shot-city2.jpg');background-size:cover;background-position:center 25%;opacity:1}
+.s-spire{background:linear-gradient(180deg,#07040f,#1a0a24 50%,#07040f)}
+.s-spire::before{background-image:linear-gradient(180deg,rgba(7,4,15,.6),rgba(26,10,36,.3) 45%,rgba(7,4,15,.8)),url('assets/official/sts-library-hero.jpg');background-size:cover;background-position:center;opacity:1}
+.s-team{background:radial-gradient(ellipse at 50% 10%,#2a1248,#100820 60%,#07040f)}
+.s-team::before{background-image:linear-gradient(180deg,rgba(7,4,15,.7),rgba(16,8,32,.5)),url('assets/official/sts-keyart-cover.jpg');background-size:cover;opacity:.9}
+.s-team::after{display:none}
+.contact-bg{background:linear-gradient(180deg,#07040f,rgba(20,8,30,.45) 40%,#07040f),url('assets/official/sts-keyart-cover.jpg') center/cover;opacity:.95}
+.hero-bg{background:linear-gradient(180deg,rgba(7,4,15,.2) 0%,rgba(7,4,15,.3) 55%,#07040f 100%),url('assets/bg/hero.jpg') center 38%/cover;filter:saturate(1.25) contrast(1.08)}
+
+/* character-native accent auras */
+.s .wrap{position:relative}
+.s-ember .wrap::before{background:radial-gradient(ellipse,rgba(255,77,46,.34),rgba(255,170,43,.14) 45%,rgba(255,77,46,0) 70%)}
+.s-jade .wrap::before{background:radial-gradient(ellipse,rgba(31,214,108,.32),rgba(31,214,108,0) 68%)}
+.s-sapphire .wrap::before{background:radial-gradient(ellipse,rgba(41,211,255,.34),rgba(120,90,255,.12) 45%,rgba(41,211,255,0) 70%)}
+.s-amethyst .wrap::before{background:radial-gradient(ellipse,rgba(181,107,255,.36),rgba(255,210,87,.12) 48%,rgba(181,107,255,0) 70%)}
+.s-slate .wrap::before,.s-rest .wrap::before,.s-map .wrap::before,.s-spire .wrap::before{content:'';position:absolute;left:50%;top:0;width:min(1000px,140vw);height:560px;transform:translateX(-50%);pointer-events:none;z-index:-1;border-radius:50%;mix-blend-mode:screen;animation:auraBreath 6s ease-in-out infinite}
+.s-slate .wrap::before{background:radial-gradient(ellipse,rgba(255,210,87,.26),rgba(181,107,255,.16) 45%,rgba(255,210,87,0) 70%)}
+.s-rest .wrap::before{background:radial-gradient(ellipse,rgba(255,150,50,.34),rgba(255,77,46,.12) 45%,rgba(255,150,50,0) 70%)}
+.s-map .wrap::before{background:radial-gradient(ellipse,rgba(255,120,60,.26),rgba(41,211,255,.12) 50%,rgba(255,120,60,0) 70%)}
+.s-spire .wrap::before{background:radial-gradient(ellipse,rgba(181,107,255,.28),rgba(255,170,43,.12) 50%,rgba(181,107,255,0) 70%)}
+
+/* ornate section dividers */
+.tape{width:220px;height:2px;margin:10px 0 22px;position:relative;background:linear-gradient(90deg,transparent,var(--acc,var(--gold2)) 20%,#fff3cf 50%,var(--acc,var(--gold2)) 80%,transparent);box-shadow:0 0 14px var(--acc,rgba(255,210,87,.8))}
+.tape::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#fff3cf,var(--acc,var(--gold)));box-shadow:0 0 12px var(--acc,var(--gold2))}
+.s-ember{--acc:#ff7a3c}.s-jade{--acc:#3cf08a}.s-sapphire{--acc:#4fdcff}.s-amethyst{--acc:#c792ff}.s-slate{--acc:#ffd257}.s-rest{--acc:#ffaa2b}.s-map{--acc:#ffb15a}.s-spire{--acc:#c792ff}
+.s-ember .k,.s-ember .marker{}
+.s-jade .k{color:#7dffb0}.s-sapphire .k{color:#7fe4ff}.s-amethyst .k{color:#d6b3ff}
+.s-jade .marker{background:linear-gradient(180deg,#a8ffd0,#14a854)}
+.s-sapphire .marker{background:linear-gradient(180deg,#b8f1ff,#1490c8)}
+.s-amethyst .marker{background:linear-gradient(180deg,#e6ccff,#7a3fd0)}
+
+/* crisp glass / obsidian panels with glowing borders */
+.panel,.stat,.pillar,.eng,.kw,.deck,.unl,.voucher,.gtm-col,.ks-card,.op-box,.track,.zone,.road>div,.brands-wrap,.turn-steps>div,.sku{
+  background:linear-gradient(160deg,rgba(22,14,44,.78),rgba(8,5,20,.84));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.s-ember .stat,.s-ember .pillar{border-color:rgba(255,120,60,.45);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 26px rgba(255,77,46,.18),inset 0 1px 0 rgba(255,200,150,.2)}
+.s-jade .eng,.s-jade .kw{border-color:rgba(60,240,138,.38);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 26px rgba(31,214,108,.16),inset 0 1px 0 rgba(180,255,210,.18)}
+.s-sapphire .turn-steps>div{border-color:rgba(79,220,255,.4);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 26px rgba(41,211,255,.18),inset 0 1px 0 rgba(180,240,255,.2)}
+.s-amethyst .unl{border-color:rgba(199,146,255,.45);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 26px rgba(181,107,255,.2),inset 0 1px 0 rgba(230,210,255,.2)}
+.s-rest .deck{border-color:rgba(255,170,43,.42)}
+.stat b,.ks-num{text-shadow:0 0 22px rgba(255,200,90,.45)}
+.stat p,.pillar p,.eng p,.kw p,.unl p,.gtm-col p,.op-box p,.road p,.ks-card p,.deck-sub,.sku figcaption span{color:#e2d8ee}
+.pillar{border-top:3px solid var(--iron2)}
+.eng{border-top:3px solid var(--silent)}
+.deck-sig{margin-top:8px;color:#f3e9d2;font-size:15px}
+.decks{margin-top:14px}
+
+/* cards */
+.card-grid{grid-template-columns:repeat(3,1fr);gap:34px 26px;max-width:1040px;margin-left:auto;margin-right:auto}
+.tcard{background:transparent;box-shadow:0 22px 44px rgba(0,0,0,.6)}
+.tcard img{border-radius:14px}
+.tcard .tag{background:linear-gradient(180deg,#1c1236,#0a0618);border-color:var(--tc);box-shadow:0 0 16px color-mix(in srgb,var(--tc) 55%,transparent);color:#fff6e0}
+.tcard.chase{box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 34px rgba(255,200,90,.22)}
+.tcard.fx-cosmic{box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 36px rgba(181,107,255,.45)}
+.tcard.fx-relic{box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 36px rgba(214,168,255,.4)}
+.tcard.fx-gold{box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 40px rgba(255,200,70,.5)}
+.tcard.fx-cosmic .sweep::before{width:64%;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(181,107,255,.55) 30%,rgba(255,250,225,.95) 50%,rgba(255,210,87,.6) 70%,rgba(255,255,255,0) 100%)}
+.rail span{background:rgba(10,6,24,.7);border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 30%,transparent)}
+
+/* packaging on lit stage */
+.sku{overflow:hidden;border-color:rgba(255,190,110,.38);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 30px rgba(255,140,60,.16),inset 0 1px 0 rgba(255,230,180,.18)}
+.sku img{display:block;border-radius:0}
+.sku figcaption{background:linear-gradient(180deg,rgba(18,10,36,.92),rgba(8,5,20,.96));border-top:1px solid rgba(255,190,110,.3)}
+
+/* HUD luminous */
+.spire-hud{border-color:rgba(120,200,255,.4)!important;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(41,211,255,.18),inset 0 1px 0 rgba(200,240,255,.2)!important}
+
+/* team */
+.s-team .track{border-color:rgba(255,210,87,.35)}
+
+@media (max-width:900px){
+  .card-grid{grid-template-columns:repeat(2,1fr);gap:30px 16px}
+}
+@media (max-width:640px){
+  .s{padding:72px 0}
+  .s::before{opacity:.85}
+  .rail{gap:6px}.rail span{padding:5px 10px;font-size:12px}
+  .tape{width:170px}
+}
+.spire-hud{background:radial-gradient(ellipse at 15% 0%,rgba(var(--cc-rgb),.28),rgba(var(--cc-rgb),0) 55%),linear-gradient(160deg,rgba(20,12,42,.92),rgba(6,4,16,.95))!important}
+.bar{background:rgba(8,5,18,.84);border-bottom:1px solid rgba(255,200,110,.35)}
+.mobile-nav{background:rgba(8,5,18,.97)}
+
+/* v3 final: products section on deep obsidian-and-ember Spire key art (replaces gray rest-site cloud) */
+.s-rest{background:linear-gradient(180deg,#07040f,#1e0a12 45%,#160810 75%,#07040f)}
+.s-rest::before{background-image:radial-gradient(ellipse at 50% 30%,rgba(255,110,40,.22),rgba(255,110,40,0) 60%),linear-gradient(180deg,rgba(7,4,15,.72),rgba(24,8,14,.45) 45%,rgba(7,4,15,.82)),url('assets/bg/hero.jpg');background-size:cover;background-position:center 40%;opacity:1;filter:saturate(1.3) contrast(1.1)}

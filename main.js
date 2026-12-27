@@ -26,7 +26,7 @@ var grid = document.getElementById('card-grid');
 var insp = { img:'ci-img', tier:'ci-tier', rarity:'ci-rarity', name:'ci-name', role:'ci-role', cost:'ci-cost', left:'ci-left', right:'ci-right', tt:'ci-trig-t', tp:'ci-trig-p', lore:'ci-lore' };
 Object.keys(insp).forEach(function(k){ insp[k] = document.getElementById(insp[k]); });
 function show(c, el){
-  if (!c) return;
+  if (!c || !insp.img) return;
   insp.img.src = 'assets/cards/' + c.slug + '.jpg'; insp.img.alt = c.name + ' card';
   insp.tier.textContent = c.tier; insp.rarity.textContent = c.rarity; insp.name.textContent = c.name; insp.role.textContent = c.role;
   insp.cost.textContent = c.cost; insp.left.textContent = c.left; insp.right.textContent = c.right;
@@ -36,9 +36,9 @@ function show(c, el){
 if (grid) {
   D.cards.forEach(function(c, i){
     var t = document.createElement('div');
-    var GC = {'Standard':'#cdbfa5','Rainbow Holo Foil':'#9fe3ff','Borderless Full Art':'#e2b04f','Chase':'#ffdf96'}; t.className = 'tcard rv' + (c.group === 'Chase' ? ' chase' : ''); t.style.setProperty('--tc', GC[c.group] || '#e2b04f'); t.style.setProperty('--d', i % 4); t.tabIndex = 0; t.setAttribute('role','button'); t.setAttribute('aria-label', 'Inspect ' + c.name);
-    t.innerHTML = '<img src="assets/cards/web/' + c.slug + '.webp" alt="' + c.name + ' sample card" loading="lazy" width="600" height="800"><span class="glare"></span><span class="tag">' + (c.group === 'Chase' ? 'Chase · ' : '') + c.tier.split(' · ')[1].replace('Serialized 001/100 24K Gold Full Art','24K Gold 001/100').replace('Prismatic Relic Etched','Relic Etched').replace('Upgraded+ Emerald Chase','Emerald+') + '</span>';
-    t.addEventListener('click', function(){ show(c, t); if (window.innerWidth < 900) document.getElementById('card-inspector').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); });
+    var GC = {'Standard':'#cdbfa5','Rainbow Holo Foil':'#9fe3ff','Borderless Full Art':'#e2b04f','Chase':'#ffdf96'}; t.className = 'tcard rv' + (c.group === 'Chase' ? ' chase' : ''); t.style.setProperty('--tc', GC[c.group] || '#e2b04f'); t.style.setProperty('--d', i % 4); t.setAttribute('aria-label', c.name + ' · ' + c.tier.split(' · ')[1]);
+    t.innerHTML = '<img src="assets/cards/web/' + c.slug + '.webp?v=3" alt="' + c.name + ' sample card" loading="lazy" width="600" height="800"><span class="glare"></span><span class="tag">' + c.tier.split(' · ')[1].replace('Serialized 001/100 24K Gold Full Art','24K Gold 001/100').replace('Prismatic Relic Etched','Relic Etched') + '</span>';
+    t.addEventListener('click', function(){ show(c, t); });
     t.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c, t); } });
     t.addEventListener('pointermove', function(e){
       var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -68,7 +68,7 @@ var dots = $('b-dots');
 if (dots) ph.forEach(function(p, i){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Step ' + p.step); b.addEventListener('click', function(){ stop(); go(i); }); dots.appendChild(b); });
 document.querySelectorAll('#biome-track div').forEach(function(d){ d.style.setProperty('--bc', bc[d.getAttribute('data-b')]); });
 function go(i){
-  if (!ph.length) return; cur = (i + ph.length) % ph.length; var p = ph[cur];
+  if (!ph.length || !$('board')) return; cur = (i + ph.length) % ph.length; var p = ph[cur];
   $('b-turn').textContent = p.turn; $('b-step').textContent = 'STEP ' + p.step + ' / 0' + ph.length;
   $('b-stam').textContent = p.energyLabel; $('b-hero').textContent = p.heroLabel; $('b-cap').textContent = p.cap;
   var pips = $('pips'); pips.innerHTML = ''; for (var k = 1; k <= 5; k++) { var e = document.createElement('i'); if (k <= p.energyPips) e.className = 'on'; pips.appendChild(e); }
@@ -79,7 +79,7 @@ function go(i){
 function stop(){ if (auto) { clearInterval(auto); auto = null; } }
 if ($('b-prev')) { $('b-prev').addEventListener('click', function(){ stop(); go(cur - 1); }); $('b-next').addEventListener('click', function(){ stop(); go(cur + 1); }); }
 go(0);
-if (!reduce && ph.length && 'IntersectionObserver' in window) {
+if (!reduce && ph.length && $('board') && 'IntersectionObserver' in window) {
   var bo = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting && !auto) auto = setInterval(function(){ go(cur + 1); }, 6500); else if (!x.isIntersecting) stop(); }); }, {threshold:0.35});
   bo.observe($('board'));
 }

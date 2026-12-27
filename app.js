@@ -96,7 +96,7 @@ function tagCards(){
     var fx = 'std';
     if (tx.indexOf('rainbow') > -1) fx = 'holo';
     else if (tx.indexOf('borderless') > -1) fx = 'full';
-    else if (tx.indexOf('emerald') > -1) fx = 'emerald';
+    else if (tx.indexOf('cosmic') > -1) fx = 'cosmic';
     else if (tx.indexOf('relic') > -1) fx = 'relic';
     else if (tx.indexOf('24k') > -1) fx = 'gold';
     t.classList.add('fx-' + fx);
