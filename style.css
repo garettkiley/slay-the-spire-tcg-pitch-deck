@@ -561,3 +561,14 @@ body{background:#07040f}
 .decks.climbers{margin-top:18px}
 .decks.climbers .deck{padding:18px 22px}
 .decks.climbers .deck-sub{margin:4px 0 0}
+
+/* v6: token glossary + Kickstarter plan */
+.glossary{margin-top:16px;color:#e2d8ee;font-size:15px;line-height:1.55;max-width:980px}
+.glossary b{color:var(--gold2)}
+.glossary b:first-child{font-family:'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ks-plan{margin-top:30px;padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(28,20,13,.88),rgba(16,11,7,.9))}
+.ks-plan .k{margin:0 0 10px}
+.ks-plan ol{margin:0;padding-left:22px;display:grid;gap:8px;color:#e2d8ee;font-size:15.5px}
+.ks-plan li b{color:var(--gold2)}
+@media (max-width:760px){.ks-plan{padding:18px 18px}.ks-plan ol{font-size:15px}.glossary{font-size:14.5px}}
+.engine-grid+.engine-grid{margin-top:18px}
