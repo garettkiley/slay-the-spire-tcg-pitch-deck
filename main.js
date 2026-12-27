@@ -19,29 +19,7 @@ function bindReveal(root){
   els.forEach(function(e){ io.observe(e); });
 }
 
-/* ember + mist particles */
-var cv = document.getElementById('embers');
-if (cv && !reduce) {
-  var cx = cv.getContext('2d'), W = 0, H = 0, P = [], dpr = Math.min(2, window.devicePixelRatio || 1);
-  function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
-  size(); window.addEventListener('resize', size);
-  var N = window.innerWidth < 700 ? 26 : 54;
-  function spawn(p, init){ p.x = Math.random() * W; p.y = init ? Math.random() * H : H + 10; p.r = Math.random() * 1.8 + 0.6; p.vy = -(Math.random() * 0.5 + 0.18); p.vx = (Math.random() - 0.5) * 0.25; p.life = Math.random() * 0.6 + 0.4; var rr = Math.random(); p.hue = rr < 0.7 ? 22 + Math.random() * 20 : (rr < 0.82 ? 140 : (rr < 0.92 ? 210 : 275)); p.ph = Math.random() * 6.28; return p; }
-  for (var i = 0; i < N; i++) P.push(spawn({}, true));
-  (function tick(t){
-    cx.clearRect(0, 0, W, H);
-    for (var i = 0; i < P.length; i++) {
-      var p = P[i]; p.ph += 0.02; p.x += p.vx + Math.sin(p.ph) * 0.18; p.y += p.vy;
-      if (p.y < -12) spawn(p, false);
-      var a = p.life * (0.45 + 0.35 * Math.sin(p.ph * 1.7));
-      var g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-      g.addColorStop(0, 'hsla(' + p.hue + ',95%,' + (p.hue > 100 ? 82 : 64) + '%,' + a + ')');
-      g.addColorStop(1, 'hsla(' + p.hue + ',95%,60%,0)');
-      cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r * 5, 0, 6.283); cx.fill();
-    }
-    requestAnimationFrame(tick);
-  })();
-}
+/* ember + mist particles: moved to app.js (v2 always-on Spire motion canvas) */
 
 /* cards: grid, tilt, inspector */
 var grid = document.getElementById('card-grid');
