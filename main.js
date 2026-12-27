@@ -37,7 +37,7 @@ if (grid) {
   D.cards.forEach(function(c, i){
     var t = document.createElement('div');
     var GC = {'Standard':'#cdbfa5','Rainbow Holo Foil':'#9fe3ff','Borderless Full Art':'#e2b04f','Chase':'#ffdf96'}; t.className = 'tcard rv' + (c.group === 'Chase' ? ' chase' : ''); t.style.setProperty('--tc', GC[c.group] || '#e2b04f'); t.style.setProperty('--d', i % 4); t.setAttribute('aria-label', c.name + ' · ' + c.tier.split(' · ')[1]);
-    t.innerHTML = '<img src="assets/cards/web/' + c.slug + '.webp?v=3" alt="' + c.name + ' sample card" loading="lazy" width="600" height="800"><span class="glare"></span><span class="tag">' + c.tier.split(' · ')[1].replace('Serialized 001/100 24K Gold Full Art','24K Gold 001/100').replace('Prismatic Relic Etched','Relic Etched') + '</span>';
+    t.innerHTML = '<img src="assets/cards/web/' + c.slug + '.webp?v=4" alt="' + c.name + ' sample card" loading="lazy" width="600" height="800"><span class="glare"></span><span class="tag">' + c.tier.split(' · ')[1].replace('Serialized 001/100 24K Gold Full Art','24K Gold 001/100').replace('Prismatic Relic Etched','Relic Etched') + '</span>';
     t.addEventListener('click', function(){ show(c, t); });
     t.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c, t); } });
     t.addEventListener('pointermove', function(e){

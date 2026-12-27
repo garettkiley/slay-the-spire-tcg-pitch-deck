@@ -68,9 +68,9 @@ h3{font-size:20px}
 .s-jade{background:linear-gradient(180deg,#0e0906,#0b1f12 40%,#08170d 70%,#0e0906)}.s-jade::before{background-image:url('assets/bg/jade.jpg')}
 .s-slate{background:linear-gradient(180deg,#0e0906,#1b1820 40%,#141218 70%,#0e0906)}.s-slate::before{background-image:url('assets/bg/spire.jpg');opacity:.26}
 .s-sapphire{background:linear-gradient(180deg,#0e0906,#0a1830 40%,#081224 70%,#0e0906)}.s-sapphire::before{background-image:url('assets/bg/sapphire.jpg')}
-.s-rest{background:linear-gradient(180deg,#0e0906,#231409 40%,#1c1007 70%,#0e0906)}.s-rest::before{background-image:url('assets/bg/restsite.jpg');opacity:.26}
+.s-rest{background:linear-gradient(180deg,#0e0906,#231409 40%,#1c1007 70%,#0e0906)}.s-rest::before{background-image:url('assets/bg/hero.jpg');opacity:.26}
 .s-amethyst{background:linear-gradient(180deg,#0e0906,#1d0f30 40%,#150a24 70%,#0e0906)}.s-amethyst::before{background-image:url('assets/bg/amethyst.jpg');opacity:.28}
-.s-map{background:linear-gradient(180deg,#0e0906,#18140f 50%,#0e0906)}.s-map::before{background-image:url('assets/bg/map.jpg');opacity:.22}
+.s-map{background:linear-gradient(180deg,#0e0906,#18140f 50%,#0e0906)}.s-map::before{background-image:url('assets/bg/hero.jpg');opacity:.22}
 .s-spire{background:linear-gradient(180deg,#0e0906,#1a1222 50%,#0e0906)}.s-spire::before{background-image:url('assets/bg/spire.jpg');opacity:.3}
 .s-team{background:radial-gradient(ellipse at 50% 20%,#2a2230,#16121a 60%,#0e0b10)}.s-team::before{background-image:url('assets/bg/hero.jpg');opacity:.12}.s-team::after{opacity:.6}
 .k{display:flex;align-items:center;gap:12px;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:15px;margin-bottom:6px}
@@ -460,21 +460,21 @@ body{background:#07040f}
 .s-jade{background:linear-gradient(180deg,#07040f,#04261a 45%,#031a12 75%,#07040f)}
 .s-jade::before{background-image:linear-gradient(180deg,rgba(7,4,15,.6),rgba(3,30,20,.25) 45%,rgba(7,4,15,.78)),url('assets/official/sts-art-silent-banner.jpg');background-size:cover;background-position:70% center;opacity:1}
 .s-slate{background:linear-gradient(180deg,#07040f,#1a0b2e 45%,#120820 75%,#07040f)}
-.s-slate::before{background-image:linear-gradient(180deg,rgba(7,4,15,.62),rgba(20,8,36,.3) 45%,rgba(7,4,15,.8)),url('assets/official/sts-keyart-cover.jpg');background-size:cover;background-position:center;opacity:1}
+.s-slate::before{background-image:linear-gradient(180deg,rgba(7,4,15,.62),rgba(20,8,36,.3) 45%,rgba(7,4,15,.8)),url('assets/official/sts-library-hero.jpg');background-size:cover;background-position:center;opacity:1}
 .s-sapphire{background:linear-gradient(180deg,#07040f,#061a3a 45%,#04122a 75%,#07040f)}
 .s-sapphire::before{background-image:linear-gradient(180deg,rgba(7,4,15,.6),rgba(4,18,42,.25) 45%,rgba(7,4,15,.78)),url('assets/official/sts-art-defect-banner.jpg');background-size:cover;background-position:center;opacity:1}
 .s-rest{background:linear-gradient(180deg,#07040f,#2a1208 45%,#1c0c0a 75%,#07040f)}
-.s-rest::before{background-image:linear-gradient(180deg,rgba(7,4,15,.55),rgba(40,16,6,.2) 45%,rgba(7,4,15,.78)),url('assets/official/sts-shot-restsite.jpg');background-size:cover;background-position:center 60%;opacity:1}
+.s-rest::before{background-image:linear-gradient(180deg,rgba(7,4,15,.55),rgba(40,16,6,.2) 45%,rgba(7,4,15,.78)),url('assets/bg/hero.jpg');background-size:cover;background-position:center 60%;opacity:1}
 .s-amethyst{background:linear-gradient(180deg,#07040f,#220c44 45%,#160830 75%,#07040f)}
 .s-amethyst::before{background-image:linear-gradient(180deg,rgba(7,4,15,.58),rgba(30,10,60,.22) 45%,rgba(7,4,15,.78)),url('assets/official/sts-art-watcher-banner.jpg');background-size:cover;background-position:center;opacity:1}
 .s-map{background:linear-gradient(180deg,#07040f,#1c0a2a 45%,#0c1430 75%,#07040f)}
-.s-map::before{background-image:linear-gradient(180deg,rgba(7,4,15,.66),rgba(20,10,40,.4) 45%,rgba(7,4,15,.82)),url('assets/official/sts-shot-city2.jpg');background-size:cover;background-position:center 25%;opacity:1}
+.s-map::before{background-image:linear-gradient(180deg,rgba(7,4,15,.66),rgba(20,10,40,.4) 45%,rgba(7,4,15,.82)),url('assets/bg/hero.jpg');background-size:cover;background-position:center 25%;opacity:1}
 .s-spire{background:linear-gradient(180deg,#07040f,#1a0a24 50%,#07040f)}
 .s-spire::before{background-image:linear-gradient(180deg,rgba(7,4,15,.6),rgba(26,10,36,.3) 45%,rgba(7,4,15,.8)),url('assets/official/sts-library-hero.jpg');background-size:cover;background-position:center;opacity:1}
 .s-team{background:radial-gradient(ellipse at 50% 10%,#2a1248,#100820 60%,#07040f)}
-.s-team::before{background-image:linear-gradient(180deg,rgba(7,4,15,.7),rgba(16,8,32,.5)),url('assets/official/sts-keyart-cover.jpg');background-size:cover;opacity:.9}
+.s-team::before{background-image:linear-gradient(180deg,rgba(7,4,15,.7),rgba(16,8,32,.5)),url('assets/official/sts-library-hero.jpg');background-size:cover;opacity:.9}
 .s-team::after{display:none}
-.contact-bg{background:linear-gradient(180deg,#07040f,rgba(20,8,30,.45) 40%,#07040f),url('assets/official/sts-keyart-cover.jpg') center/cover;opacity:.95}
+.contact-bg{background:linear-gradient(180deg,#07040f,rgba(20,8,30,.45) 40%,#07040f),url('assets/official/sts-library-hero.jpg') center/cover;opacity:.95}
 .hero-bg{background:linear-gradient(180deg,rgba(7,4,15,.2) 0%,rgba(7,4,15,.3) 55%,#07040f 100%),url('assets/bg/hero.jpg') center 38%/cover;filter:saturate(1.25) contrast(1.08)}
 
 /* character-native accent auras */
