@@ -37,7 +37,7 @@ if (grid) {
   D.cards.forEach(function(c, i){
     var t = document.createElement('div');
     var GC = {'Standard':'#cdbfa5','Rainbow Holo Foil':'#9fe3ff','Borderless Full Art':'#e2b04f','Chase':'#ffdf96'}; t.className = 'tcard rv' + (c.group === 'Chase' ? ' chase' : ''); t.style.setProperty('--tc', GC[c.group] || '#e2b04f'); t.style.setProperty('--d', i % 4); t.setAttribute('aria-label', c.name + ' · ' + c.tier.split(' · ')[1]);
-    t.innerHTML = '<img src="assets/cards/web/' + c.slug + '.webp?v=4" alt="' + c.name + ' sample card" loading="lazy" width="600" height="800"><span class="glare"></span><span class="tag">' + c.tier.split(' · ')[1].replace('Serialized 001/100 24K Gold Full Art','24K Gold 001/100').replace('Prismatic Relic Etched','Relic Etched') + '</span>';
+    t.innerHTML = '<img src="assets/cards/web/' + c.slug + '.webp?v=5" alt="' + c.name + ' sample card" loading="lazy" width="600" height="800"><span class="glare"></span><span class="tag">' + c.tier.split(' · ')[1].replace('Serialized 001/100 24K Gold Full Art','24K Gold 001/100').replace('Prismatic Relic Etched','Relic Etched') + '</span>';
     t.addEventListener('click', function(){ show(c, t); });
     t.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c, t); } });
     t.addEventListener('pointermove', function(e){
@@ -60,29 +60,6 @@ if (lad) D.ladder.forEach(function(r, i){
   var d = document.createElement('div'); d.className = 'rung rv'; d.style.setProperty('--c', lc[i] || '#e2b04f'); d.style.setProperty('--d', i);
   d.innerHTML = '<small>' + r.tier.toUpperCase() + '</small><b>' + r.name + '</b><p>' + r.note + '</p>'; lad.appendChild(d);
 });
-
-/* gameplay explorer */
-var ph = D.phases || [], cur = 0, auto = null, bc = {1:'#4f9a3a',2:'#c08a2e',3:'#7b5ad0',4:'#d94a3a'};
-var $ = function(id){ return document.getElementById(id); };
-var dots = $('b-dots');
-if (dots) ph.forEach(function(p, i){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Step ' + p.step); b.addEventListener('click', function(){ stop(); go(i); }); dots.appendChild(b); });
-document.querySelectorAll('#biome-track div').forEach(function(d){ d.style.setProperty('--bc', bc[d.getAttribute('data-b')]); });
-function go(i){
-  if (!ph.length || !$('board')) return; cur = (i + ph.length) % ph.length; var p = ph[cur];
-  $('b-turn').textContent = p.turn; $('b-step').textContent = 'STEP ' + p.step + ' / 0' + ph.length;
-  $('b-stam').textContent = p.energyLabel; $('b-hero').textContent = p.heroLabel; $('b-cap').textContent = p.cap;
-  var pips = $('pips'); pips.innerHTML = ''; for (var k = 1; k <= 5; k++) { var e = document.createElement('i'); if (k <= p.energyPips) e.className = 'on'; pips.appendChild(e); }
-  document.querySelectorAll('#biome-track div').forEach(function(d){ var b = +d.getAttribute('data-b'); d.classList.toggle('on', b <= p.actLevel); d.classList.toggle('cur', b === p.actLevel); });
-  [['climber','z-climber'],['intent','z-intent'],['spire','z-spire']].forEach(function(z){ var el = $(z[1]), zd = p.zones[z[0]]; el.className = 'zone' + (zd.cls ? ' ' + zd.cls : ''); el.querySelector('p').textContent = zd.status; });
-  dots.querySelectorAll('button').forEach(function(b, j){ b.classList.toggle('on', j === cur); });
-}
-function stop(){ if (auto) { clearInterval(auto); auto = null; } }
-if ($('b-prev')) { $('b-prev').addEventListener('click', function(){ stop(); go(cur - 1); }); $('b-next').addEventListener('click', function(){ stop(); go(cur + 1); }); }
-go(0);
-if (!reduce && ph.length && $('board') && 'IntersectionObserver' in window) {
-  var bo = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting && !auto) auto = setInterval(function(){ go(cur + 1); }, 6500); else if (!x.isIntersecting) stop(); }); }, {threshold:0.35});
-  bo.observe($('board'));
-}
 
 bindReveal();
 })();

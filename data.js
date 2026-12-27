@@ -11,7 +11,7 @@ window.STS_DATA = {
       "left": "2 ATK",
       "right": "30 HP",
       "trigTitle": "Cracked Core & Evoke",
-      "text": "Cracked Core: Start the match with 1 Lightning Orb channeled. Active (1 Energy): Evoke your leftmost Orb for double burst value.",
+      "text": "Cracked Core: Start the match with 1 Lightning Orb channeled. Active (1 Energy), once per turn: Evoke your leftmost Orb for double burst value.",
       "lore": "The sapphire automaton anchors Lightning and Frost Orb control decks built around Channel and Evoke."
     },
     {
@@ -23,9 +23,9 @@ window.STS_DATA = {
       "role": "Silent · Spire Climber · Mythic",
       "cost": "3 Energy",
       "left": "2 ATK",
-      "right": "28 HP",
+      "right": "30 HP",
       "trigTitle": "Ring of the Snake & Shivs",
-      "text": "Ring of the Snake: Draw 2 additional cards on your first turn. Active (1 Energy): Add a 0-Energy Shiv token (2 ATK) to your hand.",
+      "text": "Ring of the Snake: Draw 2 additional cards on your first turn. Active (1 Energy), once per turn: Add a 0-Energy Shiv token (2 ATK) to your hand.",
       "lore": "The deadly huntress from the foglands drives Shiv, poison, and card draw tempo decks."
     },
     {
@@ -39,7 +39,7 @@ window.STS_DATA = {
       "left": "2 ATK",
       "right": "30 HP",
       "trigTitle": "Burning Blood & Battle Focus",
-      "text": "Burning Blood: At the end of every second turn, heal 2 HP. Active (1 Energy): Give your next Attack +2 ATK this turn.",
+      "text": "Burning Blood: At the end of every second turn, heal 2 HP. Active (1 Energy), once per turn: Give your next Attack +2 ATK this turn.",
       "lore": "The crimson soldier anchors Strength scaling and Barricade Block decks."
     },
     {
@@ -50,11 +50,11 @@ window.STS_DATA = {
       "rarity": "Relic Etched Chase · NAW 004/120",
       "role": "Watcher · Spire Climber · Mythic",
       "cost": "3 Energy",
-      "left": "2X ATK",
-      "right": "28 HP",
+      "left": "2 ATK",
+      "right": "30 HP",
       "trigTitle": "Pure Water & Stances",
-      "text": "Pure Water: Start with 1 Miracle (+1 Energy). Stances: Enter Calm to gain 2 Energy when you leave it, or enter Wrath to deal double Attack damage.",
-      "lore": "Iridescent etched foil traces official Spire relic silhouettes across a violet obsidian frame."
+      "text": "Pure Water: Start with 1 Miracle (+1 Energy). Stances: Once per turn, leave Calm to gain 2 Energy, or enter Wrath to deal double Attack damage.",
+      "lore": "The serene martial artist shifts between Calm and Wrath stances to bank Energy and unleash burst turns."
     },
     {
       "slug": "bronze-automaton",
@@ -67,8 +67,8 @@ window.STS_DATA = {
       "left": "6 ATK",
       "right": "12 HP",
       "trigTitle": "Spawn Orbs & Hyper Beam",
-      "text": "Spawn Orbs: Enters with 2 Bronze Orb tokens. Hyper Beam: Intent: Deal 10 damage to the opposing Climber, then skip 1 turn to recharge.",
-      "lore": "A cosmic ascension chase with a deep-space starfield, ultraviolet and gold filigree, and a starry-obsidian rules box."
+      "text": "Spawn Orbs: Enters with 2 Bronze Orb tokens. Hyper Beam: Intent: Deal 8 damage to the opposing Climber, then skip 1 turn to recharge.",
+      "lore": "The Act II boss of The City charges its Bronze Orbs before unleashing a devastating Hyper Beam."
     },
     {
       "slug": "time-eater",
@@ -82,101 +82,7 @@ window.STS_DATA = {
       "right": "14 HP",
       "trigTitle": "Time Warp",
       "text": "Time Warp: Your opponent may play at most 4 cards each turn while Time Eater is in play. When they reach 4, Time Eater gains +2 ATK.",
-      "lore": "Full-bleed sculpted 24K gold relief with gleaming foil sheen, individually numbered 001/100."
-    }
-  ],
-  "phases": [
-    {
-      "step": "01",
-      "turn": "ACT I · EXORDIUM (3 ENERGY)",
-      "actLevel": 1,
-      "energyPips": 3,
-      "energyLabel": "3 / 5 Energy · Burning Blood Live",
-      "heroLabel": "The Ironclad (30 HP) · Starter Relic Active",
-      "zones": {
-        "climber": {
-          "cls": "active",
-          "status": "The Ironclad (30 HP) · Inflame (+2 STR) played"
-        },
-        "intent": {
-          "cls": "active",
-          "status": "Locked Intent: Bash (4 ATK + Vulnerable)"
-        },
-        "spire": {
-          "cls": "",
-          "status": "Relics: Burning Blood + Vajra (+1 STR)"
-        }
-      },
-      "cap": "Step 01 (Lock Intent & Spend Energy): Zero mana screw. Refresh 3 Energy every turn, lock a face-up Intent for tactical mind-games, and stack passive Relics."
-    },
-    {
-      "step": "02",
-      "turn": "REST SITE · SMITH UPGRADE+ (4 ENERGY)",
-      "actLevel": 2,
-      "energyPips": 4,
-      "energyLabel": "4 / 5 Energy · Act II Climbed",
-      "heroLabel": "Heavy Blade Smithed to Heavy Blade+ (5× STR)",
-      "zones": {
-        "climber": {
-          "cls": "claimed",
-          "status": "Barricade Active · Block 9 Retained Across Turns"
-        },
-        "intent": {
-          "cls": "active",
-          "status": "Rest Site: Smith places Emerald + Token on Heavy Blade+"
-        },
-        "spire": {
-          "cls": "contested",
-          "status": "Opposing Defect channels 2 Lightning Orbs via Electrodynamics"
-        }
-      },
-      "cap": "Step 02 (Smith at the Rest Site): Advance to Act II for 4 Energy per turn and Smith Heavy Blade with an Emerald + Token to permanently unlock Heavy Blade+."
-    },
-    {
-      "step": "03",
-      "turn": "ACT II · THE CITY BOSS CLASH (4 ENERGY)",
-      "actLevel": 3,
-      "energyPips": 4,
-      "energyLabel": "4 / 5 Energy · Boss & Relic Synergy",
-      "heroLabel": "The Guardian vs. Bronze Automaton Arena",
-      "zones": {
-        "climber": {
-          "cls": "contested",
-          "status": "Shrug It Off + Flame Barrier building Block 14"
-        },
-        "intent": {
-          "cls": "contested",
-          "status": "Bronze Automaton telegraphs Hyper Beam (8 ATK Intent!)"
-        },
-        "spire": {
-          "cls": "claimed",
-          "status": "Shuriken triggers (+1 permanent Strength)"
-        }
-      },
-      "cap": "Step 03 (Telegraphed Counterplay): Read your rival's face-up Hyper Beam Intent, stack Flame Barrier Block to absorb the blow, and scale Strength with Shuriken."
-    },
-    {
-      "step": "04",
-      "turn": "ACT III · THE BEYOND CLIMAX (5 ENERGY)",
-      "actLevel": 4,
-      "energyPips": 5,
-      "energyLabel": "5 / 5 Energy · Peak Spire Ascent",
-      "heroLabel": "Heavy Blade+ (25 ATK) · Lethal Spire Finisher",
-      "zones": {
-        "climber": {
-          "cls": "claimed",
-          "status": "The Ironclad at +4 Strength · Vulnerable Applied"
-        },
-        "intent": {
-          "cls": "claimed",
-          "status": "Heavy Blade+ (5 + 5×4 STR = 25 ATK!) shatters Block"
-        },
-        "spire": {
-          "cls": "claimed",
-          "status": "Opposing Climber drops to 0 HP · Ascent Victory!"
-        }
-      },
-      "cap": "Step 04 (Spire Victory): Unleash your Upgraded+ Heavy Blade with stacked Strength and Relics to shatter your opponent's Block and drop them to 0 HP."
+      "lore": "The Act III boss of The Beyond warps time to punish opponents who play too many cards in one turn."
     }
   ]
 };
