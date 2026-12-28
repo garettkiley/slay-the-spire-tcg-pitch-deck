@@ -117,3 +117,16 @@ h3{font-weight:700}
 
 /* v18 mobile fix: the phone rule shrinks the hero fan cards to 31% width, but the center card kept left:28.5% (set for 43% cards), so it sat left of center, overlapping the left card with a gap on the right. Center it: (100% - 31%) / 2 = 34.5%. */
 @media (max-width:640px){.hero-fan-m .f3{left:34.5%}}
+
+/* v20 review fixes: desktop hero cards sat past the right edge and, at narrower desktop widths, over the headline. Move them inward and scale them down toward the top-right corner on narrower desktops. Mobile and tablet fans are untouched. */
+@media (min-width:1181px){.hero-fan{right:56px!important;transform-origin:100% 0}}
+@media (min-width:1181px) and (max-width:1279px){.hero-fan{transform:scale(.60)}}
+@media (min-width:1280px) and (max-width:1365px){.hero-fan{transform:scale(.66)}}
+@media (min-width:1366px) and (max-width:1439px){.hero-fan{transform:scale(.74)}}
+@media (min-width:1440px) and (max-width:1535px){.hero-fan{transform:scale(.80)}}
+@media (min-width:1536px) and (max-width:1679px){.hero-fan{transform:scale(.88)}}
+@media (min-width:1680px) and (max-width:1919px){.hero-fan{transform:scale(.95)}}
+/* v20 review fixes: mobile header bar more opaque so the hero logo does not show through while scrolling */
+@media (max-width:1180px){.bar{background:rgba(8,5,18,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+/* v20 review fixes: at 320px the short brand title ran under the Sections button */
+@media (max-width:360px){.bar{padding:0 12px;gap:8px}.brand{gap:7px;min-width:0}.brand img{height:34px}.brand-short{font-size:14px;letter-spacing:.02em}.nav-toggle{padding:8px 10px;flex:none}}
