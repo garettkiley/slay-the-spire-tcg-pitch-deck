@@ -114,3 +114,6 @@ h3{font-weight:700}
 
 /* v16: alternate art flips by tapping the card itself (no Alt Art badge) */
 .tcard.has-alt{cursor:pointer}
+
+/* v18 mobile fix: the phone rule shrinks the hero fan cards to 31% width, but the center card kept left:28.5% (set for 43% cards), so it sat left of center, overlapping the left card with a gap on the right. Center it: (100% - 31%) / 2 = 34.5%. */
+@media (max-width:640px){.hero-fan-m .f3{left:34.5%}}
