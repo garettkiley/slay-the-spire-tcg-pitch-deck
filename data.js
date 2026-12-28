@@ -8,10 +8,10 @@ window.STS_DATA = {
       "rarity": "Uncommon · NAW 036/120",
       "role": "Attack · Ironclad · Uncommon",
       "cost": "X Energy",
-      "left": "5 ATK × X",
+      "left": "2 ATK × X",
       "right": "—",
       "trigTitle": "Whirlwind",
-      "text": "Spend all your Energy (X). Deal 5 damage to the opposing Climber and each opposing Boss, X times.",
+      "text": "Spend all your Energy (X). Deal 2 damage to the opposing Climber and each opposing Boss, X times.",
       "lore": "The Ironclad's signature sweep turns every point of Energy into another strike across the whole board."
     },
     {
@@ -19,8 +19,8 @@ window.STS_DATA = {
       "name": "The Silent",
       "tier": "Tier 02 · Rainbow Holo Foil",
       "group": "Rainbow Holo Foil",
-      "rarity": "Mythic · NAW 002/120",
-      "role": "Silent · Spire Climber · Mythic",
+      "rarity": "Rainbow Holo Foil · NAW 002/120",
+      "role": "Silent · Spire Climber · Rainbow Holo Foil",
       "cost": "Starter Relic: Ring of the Snake",
       "left": "2 ATK",
       "right": "30 HP",
@@ -39,7 +39,7 @@ window.STS_DATA = {
       "left": "2 ATK",
       "right": "30 HP",
       "trigTitle": "Burning Blood & Battle Focus",
-      "text": "Burning Blood: Whenever the Act Dial advances, heal 6 HP. Active (1 Energy), once per turn: Your next Attack this turn gains +2 ATK.",
+      "text": "Burning Blood: Whenever the Act Dial advances, heal 6 HP. Active (1 Energy), once per turn: Your next Attack this turn gains +2 ATK on its first hit only.",
       "lore": "The crimson soldier anchors Strength scaling and Barricade Block decks. Alt art: Iron Wall."
     },
     {
@@ -62,7 +62,7 @@ window.STS_DATA = {
       "tier": "Tier 05 · Hyper Beam Chase",
       "group": "Chase",
       "rarity": "Hyper Beam Chase · NAW 003/120",
-      "role": "Defect · Spire Climber · Mythic",
+      "role": "Defect · Spire Climber · Hyper Beam Chase",
       "cost": "Starter Relic: Cracked Core",
       "left": "2 ATK",
       "right": "30 HP",
@@ -81,7 +81,7 @@ window.STS_DATA = {
       "left": "6 ATK",
       "right": "14 HP",
       "trigTitle": "Time Warp",
-      "text": "Time Warp: When your opponent plays their 4th card in a turn, their turn ends and Time Eater gains +2 ATK (max 10). Tokens and Intents do not count.",
+      "text": "Time Warp: After your opponent’s 4th card in a turn resolves, their turn ends and Time Eater gains +2 ATK (max 10). Tokens and Intents do not count.",
       "lore": "The Act III boss of The Beyond warps time to punish opponents who play too many cards in one turn."
     }
   ]
