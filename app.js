@@ -95,8 +95,8 @@ function tagCards(){
     var tag = t.querySelector('.tag'); var tx = tag ? tag.textContent.toLowerCase() : '';
     var fx = 'std';
     if (tx.indexOf('rainbow') > -1) fx = 'holo';
-    else if (tx.indexOf('borderless') > -1) fx = 'full';
-    else if (tx.indexOf('cosmic') > -1) fx = 'cosmic';
+    else if (tx.indexOf('legendary') > -1) fx = 'legend';
+    else if (tx.indexOf('hyper beam') > -1) fx = 'hyper';
     else if (tx.indexOf('relic') > -1) fx = 'relic';
     else if (tx.indexOf('24k') > -1) fx = 'gold';
     t.classList.add('fx-' + fx);

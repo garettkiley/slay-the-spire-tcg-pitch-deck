@@ -27,7 +27,7 @@ var insp = { img:'ci-img', tier:'ci-tier', rarity:'ci-rarity', name:'ci-name', r
 Object.keys(insp).forEach(function(k){ insp[k] = document.getElementById(insp[k]); });
 function show(c, el){
   if (!c || !insp.img) return;
-  insp.img.src = 'assets/cards/' + c.slug + '.jpg'; insp.img.alt = c.name + ' card';
+  insp.img.src = 'assets/cards-v17/' + c.slug + '.jpg?v=18'; insp.img.alt = c.name + ' card';
   insp.tier.textContent = c.tier; insp.rarity.textContent = c.rarity; insp.name.textContent = c.name; insp.role.textContent = c.role;
   insp.cost.textContent = c.cost; insp.left.textContent = c.left; insp.right.textContent = c.right;
   insp.tt.textContent = c.trigTitle; insp.tp.textContent = c.text; insp.lore.textContent = c.lore;
@@ -36,10 +36,16 @@ function show(c, el){
 if (grid) {
   D.cards.forEach(function(c, i){
     var t = document.createElement('div');
-    var GC = {'Standard':'#cdbfa5','Rainbow Holo Foil':'#9fe3ff','Borderless Full Art':'#e2b04f','Chase':'#ffdf96'}; t.className = 'tcard rv' + (c.group === 'Chase' ? ' chase' : ''); t.style.setProperty('--tc', GC[c.group] || '#e2b04f'); t.style.setProperty('--d', i % 4); t.setAttribute('aria-label', c.name + ' · ' + c.tier.split(' · ')[1]);
-    t.innerHTML = '<img src="assets/cards/web/' + c.slug + '.webp?v=6" alt="' + c.name + ' sample card" loading="lazy" width="600" height="800"><span class="glare"></span><span class="tag">' + c.tier.split(' · ')[1].replace('Serialized 001/100 24K Gold Full Art','24K Gold 001/100').replace('Prismatic Relic Etched','Relic Etched') + '</span>';
-    t.addEventListener('click', function(){ show(c, t); });
-    t.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c, t); } });
+    var GC = {'Standard':'#cdbfa5','Rainbow Holo Foil':'#9fe3ff','Legendary':'#ff9a4a','Chase':'#ffdf96'}; t.className = 'tcard rv' + (c.group === 'Chase' ? ' chase' : ''); t.style.setProperty('--tc', GC[c.group] || '#e2b04f'); t.style.setProperty('--d', i % 4); t.setAttribute('aria-label', c.name + ' · ' + c.tier.split(' · ')[1]);
+    var ALT = {'ironclad':'Iron Wall','silent':'Foglands Huntress'};
+    t.innerHTML = '<img src="assets/cards-v17/' + c.slug + '.webp?v=18" alt="' + c.name + ' sample card" loading="lazy" width="750" height="1050"><span class="glare"></span>' + '<span class="tag">' + c.tier.split(' · ')[1].replace('Serialized 001/100 24K Gold Full Art','24K Gold 001/100').replace('Prismatic Relic Etched','Relic Etched') + '</span>';
+    /* v16: no Alt Art badge; tapping or clicking a card with an alternate art flips it */
+    function flip(){ var on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', on ? 'true' : 'false'); t.classList.toggle('alt-on', on);
+      var im = t.querySelector('img'); im.classList.remove('swap-in'); void im.offsetWidth; im.src = 'assets/cards-v17/' + c.slug + (on ? '-alt' : '') + '.webp?v=18'; im.classList.add('swap-in');
+      im.alt = c.name + (on ? ' alternate art (' + ALT[c.slug] + ')' : '') + ' sample card'; }
+    if (ALT[c.slug]) { t.classList.add('has-alt'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-pressed', 'false'); t.setAttribute('aria-label', c.name + ' · ' + c.tier.split(' · ')[1] + '. Tap to flip to alternate art: ' + ALT[c.slug]); t.title = 'Tap to flip to alternate art'; }
+    t.addEventListener('click', function(){ if (ALT[c.slug]) flip(); show(c, t); });
+    t.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (ALT[c.slug]) flip(); show(c, t); } });
     t.addEventListener('pointermove', function(e){
       var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       t.classList.add('tilting');

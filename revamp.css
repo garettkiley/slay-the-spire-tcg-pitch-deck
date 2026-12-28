@@ -1,0 +1,116 @@
+/* Slay the Spire TCG v8 facelift: sculpted Spire frames, Kreon name treatments, act backgrounds */
+@font-face{font-family:'Kreon';src:url('fonts/Kreon-VariableFont_wght.ttf') format('truetype');font-weight:300 700;font-display:swap}
+:root{--bronze:linear-gradient(145deg,#f6dc9a,#9c6b22 18%,#4a2e0e 34%,#d9a441 50%,#5a3810 66%,#f2cf7c 82%,#7a4f16)}
+/* bold name treatments */
+h1,h2,h3,.sku figcaption b,.voucher h3{font-family:'Kreon',serif!important;letter-spacing:0!important;font-variant:normal!important;text-transform:none}
+h2{font-weight:700;font-size:clamp(34px,4.8vw,62px);line-height:1.04;color:#fff6e2;text-shadow:0 4px 0 #1b0d03,0 10px 28px rgba(0,0,0,.75)}
+h2 .y,.hero h1 .y{background:linear-gradient(180deg,#fff7d9 0%,#ffd98a 45%,#e2a43c 70%,#b8741c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #1b0d03) drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+.hero h1{font-weight:700;font-size:clamp(36px,5.4vw,70px);line-height:1.02;color:#fff6e2;text-shadow:0 5px 0 #1b0d03,0 12px 30px rgba(0,0,0,.8)}
+h3{font-weight:700}
+/* sculpted energy-orb section markers */
+.marker{width:46px!important;height:46px!important;clip-path:none!important;border-radius:50%;position:relative;color:#fff!important;font-family:'Kreon',serif!important;font-size:22px!important;font-weight:700;
+  background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.8) 0 8%,transparent 20%),radial-gradient(circle at 50% 60%,var(--orb,#ff7a3c),color-mix(in srgb,var(--orb,#ff7a3c) 45%,#000) 75%)!important;
+  box-shadow:0 0 0 3px #3a2208,0 0 0 6px #e0b35a,0 0 0 8px #3a2208,0 0 18px var(--orb,#ff7a3c),0 6px 14px rgba(0,0,0,.7);text-shadow:0 2px 0 #1b0d03;margin-right:6px}
+.s-ember{--orb:#ff6a3c}.s-jade{--orb:#4fd86a}.s-slate{--orb:#ffcc55}.s-sapphire{--orb:#4fb0ff}.s-rest{--orb:#ff9a3c}.s-amethyst{--orb:#b27cff}.s-map{--orb:#e8c070}.s-spire{--orb:#d46bff}.s-team{--orb:#ffd27a}
+.k{font-size:16px!important;letter-spacing:.2em}
+/* sculpted ribbon divider */
+.tape{position:relative;width:220px!important;height:10px!important;margin:8px 0 26px!important;background:var(--bronze)!important;border-radius:2px;box-shadow:0 0 0 2px #1a0f05,0 4px 10px rgba(0,0,0,.6)}
+.tape::after{content:''!important;position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%) rotate(45deg);background:radial-gradient(circle at 30% 30%,#fff,var(--orb,#ffb347) 40%,#3a2208);box-shadow:0 0 0 3px #e0b35a,0 0 0 5px #1a0f05,0 0 14px var(--orb,#ffb347)}
+.k.center+h2+.tape,.center .tape{margin-left:auto!important;margin-right:auto!important}
+/* sculpted bronze panels */
+.stat,.pillar,.eng,.kw,.deck,.unl,.gtm-col,.ks-card,.op-box,.road>div,.turn-steps>div,.flow>div,.sku,.track,.zone,.brands-wrap{
+  border:2px solid transparent!important;border-radius:16px!important;
+  background:linear-gradient(180deg,rgba(30,21,14,.9),rgba(13,9,6,.93)) padding-box,var(--bronze) border-box!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,170,.18)!important;position:relative}
+.stat b{font-family:'Kreon',serif!important;font-weight:700;background:linear-gradient(180deg,#fff7d9,#ffd27a 55%,#d38d2a);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 3px 0 #1b0d03)}
+.sku figcaption b{font-size:26px!important;color:#ffe2a0!important;text-shadow:0 3px 0 #1b0d03}
+/* authentic act backgrounds + slow drifting light */
+.s::before{opacity:.5!important;filter:saturate(1.15) contrast(1.05)!important;animation:actDrift 38s ease-in-out infinite alternate}
+.s-ember::before{background-image:url('assets/bg-v8/exordium.jpg')!important}
+.s-sapphire::before{background-image:url('assets/bg-v8/city.jpg')!important}
+.s-rest::before{background-image:url('assets/bg-v8/restsite.jpg')!important;opacity:.34!important}
+.s-amethyst::before{background-image:url('assets/bg-v8/neow.jpg')!important;background-position:80% 40%!important;opacity:.3!important}
+.s::after{background:
+  radial-gradient(ellipse at 50% -10%,rgba(255,214,140,.16),transparent 55%),
+  repeating-conic-gradient(from 0deg at 50% -20%,rgba(255,226,170,.05) 0 3deg,transparent 3deg 11deg)!important;opacity:1!important;animation:raySway 22s ease-in-out infinite alternate;transform-origin:50% -20%}
+@keyframes actDrift{0%{transform:scale(1.04) translate3d(-1%,0,0)}100%{transform:scale(1.1) translate3d(1%,-1.5%,0)}}
+@keyframes raySway{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.s::before,.s::after,.hero-fan img,.tcard.v8{animation:none!important}}
+/* hero */
+.hero-bg{background:linear-gradient(180deg,rgba(14,9,6,.15) 0%,rgba(14,9,6,.35) 60%,var(--bg) 100%),url('assets/official/sts-library-hero.jpg') 62% 30%/cover!important}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 36%,rgba(255,190,90,.18),transparent 50%);animation:auraBreath 6s ease-in-out infinite}
+.hero-inner{position:relative;z-index:3}
+.lockup .vlogo{width:min(520px,78vw)!important;image-rendering:auto;filter:drop-shadow(0 6px 0 rgba(27,13,3,.9)) drop-shadow(0 16px 34px rgba(0,0,0,.85))!important}
+.tcg-pill{font-family:'Kreon',serif!important;font-weight:700;letter-spacing:.22em!important;border:0!important;background:linear-gradient(180deg,#2b1d14,#120b07) padding-box,var(--bronze) border-box!important;border:3px solid transparent!important}
+.hero-fan{right:3%!important;bottom:16%!important;width:380px!important;height:440px!important}
+.hero-fan img{width:238px!important;border-radius:16px!important;box-shadow:0 24px 50px rgba(0,0,0,.75),0 0 30px rgba(255,200,110,.25)!important}
+.hero-fan .f1{left:0!important}.hero-fan .f2{left:142px!important}.hero-fan .f3{left:70px!important;bottom:40px!important}
+.hero-fan-m img{border-radius:10px}
+/* card grid: 3 x 2, 5:7 print ratio, complete cards everywhere */
+.card-grid{grid-template-columns:repeat(3,minmax(0,300px))!important;justify-content:center;gap:42px 34px!important}
+.tcard{aspect-ratio:5/7!important;border-radius:4.6%/3.3%!important;background:transparent!important;box-shadow:0 24px 44px rgba(0,0,0,.6)!important}
+.tcard img{object-fit:contain!important;border-radius:4.6%/3.3%!important}
+.tcard .glare,.tcard .sweep,.tcard.chase::after{border-radius:4.6%/3.3%!important}
+.tcard .tag{bottom:-16px!important;font-size:13px!important;border-width:2px!important;padding:5px 14px!important;box-shadow:0 6px 14px rgba(0,0,0,.6)}
+.alt-btn{position:absolute;top:-14px;right:-10px;z-index:6;transform:translateZ(40px);display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 10px;border-radius:999px;cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#1a0f05;
+  background:linear-gradient(180deg,#ffe8a8,#d9a441);border:2px solid #3a2208;box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 16px rgba(255,210,120,.5)}
+.alt-btn i{width:10px;height:10px;transform:rotate(45deg);background:#3a2208;display:inline-block}
+.alt-btn[aria-pressed="true"]{background:linear-gradient(180deg,#f3d4ff,#a56ad8);color:#1a0824}
+.tcard img.swap-in{animation:altFlip .5s ease}
+@keyframes altFlip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.alt-note{text-align:center;margin-top:34px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:var(--gold2)}
+.rail span{border:2px solid transparent!important;background:linear-gradient(180deg,#24170e,#0e0906) padding-box,var(--bronze) border-box!important}
+/* voucher card (2.5 x 3.5) */
+.voucher-card img{max-width:320px!important;aspect-ratio:5/7;border-radius:4.6%/3.3%}
+/* buttons */
+.btn.gold{background:linear-gradient(180deg,#ffe8a8,#e0ac4a 55%,#a56d1f)!important;border:2px solid #3a2208!important;box-shadow:0 0 0 2px #e0b35a,0 10px 24px rgba(0,0,0,.6),0 0 24px rgba(255,200,100,.35)!important;color:#1a0f05!important}
+.btn.ghost{border:2px solid transparent!important;background:linear-gradient(180deg,rgba(30,21,14,.85),rgba(13,9,6,.9)) padding-box,var(--bronze) border-box!important}
+@media (max-width:900px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:34px 16px!important}}
+@media (max-width:640px){
+  .card-grid{gap:30px 12px!important}
+  .tcard .tag{font-size:10px!important;padding:4px 8px!important;letter-spacing:.08em!important;bottom:-14px!important}
+  .alt-btn{font-size:10px;padding:4px 8px;top:-10px;right:-4px}
+  .marker{width:38px!important;height:38px!important;font-size:18px!important}
+  .tape{width:160px!important}
+  .hero-fan-m img{width:31%!important}
+}
+/* v9 polish: larger gate logo, hero fan clear of lead copy */
+#coc-gate .coc-logo{height:150px!important;filter:drop-shadow(0 4px 0 rgba(27,13,3,.9)) drop-shadow(0 12px 24px rgba(0,0,0,.85))!important}
+@media (max-width:480px){#coc-gate .coc-logo{height:118px!important}}
+@media (min-width:1101px){.hero-fan{right:1.5%!important;bottom:9%!important}.hero .lead{max-width:560px}}
+/* Keep mobile alternate-art buttons completely above the cards */
+@media (max-width:900px){
+  .card-grid{row-gap:66px!important;margin-top:66px!important}
+  .card-grid .alt-btn{top:auto!important;bottom:calc(100% + 6px)!important;right:0!important;white-space:nowrap}
+}
+@media (min-width:641px) and (max-width:900px){
+  .card-grid{margin-top:82px!important}
+}
+
+/* v12: Legendary tier glow + Hyper Beam chase glow on the showcase grid */
+.tcard.fx-legend{box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 36px rgba(255,110,40,.5)!important}
+.tcard.fx-legend .sweep::before{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,110,40,.45) 35%,rgba(255,236,190,.9) 50%,rgba(255,110,40,.45) 65%,rgba(255,255,255,0) 100%)}
+.tcard.fx-hyper{box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 38px rgba(90,210,255,.5)!important}
+.tcard.fx-hyper .sweep::before{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(90,210,255,.5) 30%,rgba(255,250,225,.95) 50%,rgba(224,168,80,.55) 70%,rgba(255,255,255,0) 100%)!important}
+.tcard.fx-gold{box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 46px rgba(255,205,80,.65)!important}
+/* v12: mobile rarity labels sit fully below each card */
+@media (max-width:900px){
+  .card-grid{row-gap:96px!important;padding-bottom:40px}
+  .card-grid .tcard .tag{bottom:auto!important;top:calc(100% + 10px)!important;transform:translateX(-50%)!important;max-width:calc(100% + 8px);overflow:hidden;text-overflow:ellipsis}
+}
+/* v14: desktop rarity labels and alternate-art buttons sit outside each card */
+@media (min-width:901px){
+  .card-grid{row-gap:104px!important;margin-top:84px!important;padding-bottom:44px}
+  .card-grid .tcard .tag{bottom:auto!important;top:calc(100% + 10px)!important;transform:translateX(-50%)!important}
+  .card-grid .alt-btn{top:auto!important;bottom:calc(100% + 8px)!important;right:0!important;white-space:nowrap}
+}
+
+/* v15: no touch glare on mobile (Merchant glare fix) */
+@media (hover:none),(max-width:760px){.tcard .glare,.tcard.tilting .glare{display:none!important}}
+/* v15: Merchant (Relic Etched) has its etch baked into the card, so no moving sweep/glare; other sweeps softened so titles stay readable */
+.tcard.fx-relic .sweep{display:none!important}
+.tcard .sweep{opacity:.5}
+
+/* v16: alternate art flips by tapping the card itself (no Alt Art badge) */
+.tcard.has-alt{cursor:pointer}
