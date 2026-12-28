@@ -130,3 +130,25 @@ h3{font-weight:700}
 @media (max-width:1180px){.bar{background:rgba(8,5,18,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
 /* v20 review fixes: at 320px the short brand title ran under the Sections button */
 @media (max-width:360px){.bar{padding:0 12px;gap:8px}.brand{gap:7px;min-width:0}.brand img{height:34px}.brand-short{font-size:14px;letter-spacing:.02em}.nav-toggle{padding:8px 10px;flex:none}}
+
+/* v23: short finish captions under gallery cards */
+.tcard .finish-cap{
+  position:absolute;left:50%;top:calc(100% + 46px);transform:translateX(-50%);
+  width:100%;max-width:300px;box-sizing:border-box;
+  padding:7px 10px;border-radius:10px;
+  background:#120b06;border:1px solid rgba(255,214,130,.55);
+  color:#fff6e4;font-family:'Barlow',sans-serif;font-weight:600;
+  font-size:14px;line-height:1.28;letter-spacing:0;text-align:center;
+  text-shadow:none;z-index:3;pointer-events:none;
+}
+@media (min-width:901px){
+  .card-grid{row-gap:168px!important;padding-bottom:120px!important}
+}
+@media (max-width:900px){
+  .card-grid{row-gap:168px!important;padding-bottom:120px!important}
+  .tcard .finish-cap{top:calc(100% + 42px);font-size:13px;padding:6px 8px}
+}
+@media (max-width:360px){
+  .card-grid{row-gap:188px!important;padding-bottom:140px!important}
+  .tcard .finish-cap{font-size:12px;line-height:1.25;padding:6px 6px}
+}
